@@ -25,7 +25,7 @@ public class LoginTest extends BaseTest {
     // ─── SMOKE TESTS ─── (run first, always)
 
     @Test(groups = {"smoke", "login"},
-          description = "ECP - Valid: Login with correct credentials should redirect to dashboard")
+          description = "SEC-TC001 | ECP - Valid: Login with correct credentials should redirect to dashboard")
     public void testValidLogin() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.loginWithValidCredentials();
@@ -38,7 +38,7 @@ public class LoginTest extends BaseTest {
     // ─── REGRESSION TESTS ───
 
     @Test(groups = {"regression", "login"},
-          description = "ECP - Invalid: Wrong password should show error message")
+          description = "SEC-TC002 | ECP - Invalid: Wrong password should show error message")
     public void testInvalidPassword() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.loginWithCredentials(ConfigReader.getAdminUsername(), "wrongpassword123");
@@ -51,7 +51,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(groups = {"regression", "login"},
-          description = "ECP - Invalid: Non-existent username should show error")
+          description = "SEC-TC003 | ECP - Invalid: Non-existent username should show error")
     public void testNonExistentUsername() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.loginWithCredentials("nonexistent@fake.com", "anyPassword");
@@ -61,7 +61,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(groups = {"regression", "login"},
-          description = "ECP - Empty: Submitting empty form should show validation errors")
+          description = "SEC-TC004 | ECP - Empty: Submitting empty form should show validation errors")
     public void testEmptyCredentials() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.openLoginPage();
@@ -73,7 +73,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(groups = {"regression", "login"},
-          description = "ECP - Empty Password: Username filled but password empty")
+          description = "SEC-TC005 | ECP - Empty Password: Username filled but password empty")
     public void testEmptyPassword() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.openLoginPage();
@@ -85,7 +85,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(groups = {"regression", "login"},
-          description = "ECP - Empty Username: Password filled but username empty")
+          description = "SEC-TC005 | ECP - Empty Username: Password filled but username empty")
     public void testEmptyUsername() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.openLoginPage();
@@ -97,7 +97,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(groups = {"regression", "security"},
-          description = "Security: Direct URL access to dashboard without login should redirect to login")
+          description = "SEC-TC013 | EG - Direct URL access to dashboard without login should redirect to login")
     public void testDirectUrlAccessWithoutLogin() {
         // Do NOT login — go directly to dashboard URL
         driver.get("https://www.ndhtechnologies.com/admin/dashboard");
@@ -108,7 +108,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(groups = {"regression", "security"},
-          description = "EG - SQL Injection: SQL injection in username should not bypass login")
+          description = "SEC-TC010 | EG - SQL Injection: SQL injection in username should not bypass login")
     public void testSqlInjectionInUsername() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.loginWithCredentials("' OR '1'='1'--", "anything");
