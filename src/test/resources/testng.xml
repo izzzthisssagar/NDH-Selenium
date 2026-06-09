@@ -32,6 +32,7 @@
     <test name="Full Regression">
         <classes>
             <class name="com.ndh.tests.LoginTest"/>
+            <class name="com.ndh.tests.SecurityTest"/>
             <class name="com.ndh.tests.DashboardTest"/>
             <class name="com.ndh.tests.BlogsTest"/>
             <class name="com.ndh.tests.TeamTest"/>
