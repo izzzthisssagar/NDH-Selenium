@@ -1,0 +1,29 @@
+# ─── CREDENTIALS — never commit this ───────────────────────────────────────
+src/test/resources/config.properties
+
+# ─── Maven build output ─────────────────────────────────────────────────────
+target/
+*.class
+
+# ─── Test artifacts (generated, not needed in git) ──────────────────────────
+screenshots/
+reports/
+logs/
+
+# ─── IntelliJ IDEA ──────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ─── macOS ──────────────────────────────────────────────────────────────────
+.DS_Store
+
+# ─── Eclipse (if anyone uses it) ────────────────────────────────────────────
+.classpath
+.project
+.settings/
+
+# ─── VS Code ────────────────────────────────────────────────────────────────
+.vscode/

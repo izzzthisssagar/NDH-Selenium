@@ -1,0 +1,29 @@
+# NDH Technologies - Test Configuration TEMPLATE
+#
+# HOW TO USE:
+#   1. Copy this file: cp config.properties.example config.properties
+#   2. Fill in your real values in config.properties
+#   3. config.properties is in .gitignore — it will NEVER be pushed to GitHub
+#   4. This .example file IS pushed to GitHub — it has no real credentials
+
+# --- Application URLs ---
+base.url=https://www.ndhtechnologies.com
+admin.url=https://www.ndhtechnologies.com/admin/login
+admin.dashboard.url=https://www.ndhtechnologies.com/admin/dashboard
+
+# --- Admin Credentials (fill in your real values in config.properties) ---
+admin.username=YOUR_ADMIN_EMAIL_HERE
+admin.password=YOUR_ADMIN_PASSWORD_HERE
+
+# --- Browser Settings ---
+browser=chrome
+headless=false
+
+# --- Timeouts (in seconds) ---
+implicit.wait=10
+explicit.wait=15
+page.load.timeout=30
+
+# --- Paths ---
+screenshots.path=screenshots/
+reports.path=reports/
