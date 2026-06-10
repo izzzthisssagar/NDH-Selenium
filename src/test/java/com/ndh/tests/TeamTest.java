@@ -32,7 +32,7 @@ public class TeamTest extends BaseTest {
             "Team page should load. URL: " + driver.getCurrentUrl());
     }
 
-    @Test(groups = {"regression","team"}, description = "ECP - Valid: Add member with all fields")
+    @Test(groups = {"regression","team"}, description = "TEA-TC001 | ECP - Valid: Add member with all fields")
     public void testAddMemberValid() {
         int before = teamPage.getMemberCount();
         teamPage.addMember(VALID_NAME, VALID_ROLE, VALID_BIO);
@@ -40,7 +40,7 @@ public class TeamTest extends BaseTest {
         Assert.assertTrue(added, "Team member should be added with valid data.");
     }
 
-    @Test(groups = {"regression","team"}, description = "ECP - Invalid: Empty name shows validation error")
+    @Test(groups = {"regression","team"}, description = "TEA-TC002 | ECP - Invalid: Empty name shows validation error")
     public void testAddMemberEmptyName() {
         teamPage.clickAddMember();
         teamPage.enterRole(VALID_ROLE);
@@ -48,14 +48,14 @@ public class TeamTest extends BaseTest {
         Assert.assertTrue(teamPage.isValidationErrorDisplayed(), "Validation error expected for empty name.");
     }
 
-    @Test(groups = {"regression","team"}, description = "ECP - Invalid: No photo submitted")
+    @Test(groups = {"regression","team"}, description = "TEA-TC003 | ECP - Invalid: No photo submitted")
     public void testAddMemberNoPhoto() {
         teamPage.addMember(VALID_NAME + "_nophoto", VALID_ROLE, VALID_BIO);
         boolean result = teamPage.isSuccessMessageDisplayed() || teamPage.isValidationErrorDisplayed();
         Assert.assertTrue(result, "Either saves without photo or shows validation — one must happen.");
     }
 
-    @Test(groups = {"regression","team"}, description = "BVA - Name max over limit (300 chars)")
+    @Test(groups = {"regression","team"}, description = "TEA-TC006 | BVA - Name max over limit (300 chars)")
     public void testAddMemberLongName() {
         teamPage.clickAddMember();
         teamPage.enterName(LONG_NAME);
@@ -65,14 +65,14 @@ public class TeamTest extends BaseTest {
         Assert.assertTrue(handled, "300-character name should be rejected or truncated.");
     }
 
-    @Test(groups = {"regression","team"}, description = "DT - All fields empty shows validation")
+    @Test(groups = {"regression","team"}, description = "TEA-TC007 | DT - All fields empty shows validation")
     public void testAddMemberAllEmpty() {
         teamPage.clickAddMember();
         teamPage.clickSave();
         Assert.assertTrue(teamPage.isValidationErrorDisplayed(), "All empty fields should show validation errors.");
     }
 
-    @Test(groups = {"regression","team"}, description = "ST - Delete: Member removed from list")
+    @Test(groups = {"regression","team"}, description = "TEA-TC010 | ST - Delete: Member removed from list")
     public void testDeleteMember() {
         teamPage.addMember("Delete Me " + System.currentTimeMillis(), VALID_ROLE, VALID_BIO);
         int before = teamPage.getMemberCount();
@@ -80,7 +80,7 @@ public class TeamTest extends BaseTest {
         Assert.assertTrue(teamPage.getMemberCount() <= before, "Member count should decrease after deletion.");
     }
 
-    @Test(groups = {"regression","security"}, description = "EG - XSS: Script in name should not execute")
+    @Test(groups = {"regression","security"}, description = "TEA-TC011 | EG - XSS: Script in name should not execute")
     public void testXssInMemberName() {
         teamPage.addMember(XSS_NAME, VALID_ROLE, VALID_BIO);
         try {

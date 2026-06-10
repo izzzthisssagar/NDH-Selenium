@@ -33,14 +33,14 @@ public class ProjectsTest extends BaseTest {
             "Projects page should load. URL: " + driver.getCurrentUrl());
     }
 
-    @Test(groups = {"regression","projects"}, description = "ECP - Valid: Create project with title and description")
+    @Test(groups = {"regression","projects"}, description = "PRO-TC001 | ECP - Valid: Create project with title and description")
     public void testCreateProjectValid() {
         projectsPage.addProject(VALID_TITLE, VALID_DESC);
         boolean added = projectsPage.isSuccessMessageDisplayed() || projectsPage.isProjectInList(VALID_TITLE);
         Assert.assertTrue(added, "Project should be created with valid data.");
     }
 
-    @Test(groups = {"regression","projects"}, description = "ECP - Invalid: Empty title shows validation error")
+    @Test(groups = {"regression","projects"}, description = "PRO-TC002 | ECP - Invalid: Empty title shows validation error")
     public void testCreateProjectEmptyTitle() {
         projectsPage.clickAddProject();
         projectsPage.enterDescription(VALID_DESC);
@@ -48,7 +48,7 @@ public class ProjectsTest extends BaseTest {
         Assert.assertTrue(projectsPage.isValidationErrorDisplayed(), "Validation error expected for empty title.");
     }
 
-    @Test(groups = {"regression","projects"}, description = "ECP - Invalid: Empty description")
+    @Test(groups = {"regression","projects"}, description = "PRO-TC003 | ECP - Invalid: Empty description")
     public void testCreateProjectEmptyDescription() {
         projectsPage.clickAddProject();
         projectsPage.enterTitle(VALID_TITLE);
@@ -57,7 +57,7 @@ public class ProjectsTest extends BaseTest {
         Assert.assertTrue(result, "Empty description should either save (optional) or show validation error.");
     }
 
-    @Test(groups = {"regression","projects"}, description = "BVA - Title 2 chars (below min) rejected")
+    @Test(groups = {"regression","projects"}, description = "PRO-TC005 | BVA - Title 2 chars (below min) rejected")
     public void testCreateProjectTitleBelowMin() {
         projectsPage.clickAddProject();
         projectsPage.enterTitle(SHORT_TITLE);
@@ -66,7 +66,7 @@ public class ProjectsTest extends BaseTest {
         Assert.assertTrue(projectsPage.isValidationErrorDisplayed(), "2-char title should fail validation.");
     }
 
-    @Test(groups = {"regression","projects"}, description = "BVA - Title 300 chars (over max)")
+    @Test(groups = {"regression","projects"}, description = "PRO-TC006 | BVA - Title 300 chars (over max)")
     public void testCreateProjectTitleOverMax() {
         projectsPage.clickAddProject();
         projectsPage.enterTitle(LONG_TITLE);
@@ -76,14 +76,14 @@ public class ProjectsTest extends BaseTest {
         Assert.assertTrue(handled, "300-char title should be rejected or truncated.");
     }
 
-    @Test(groups = {"regression","projects"}, description = "DT - Both fields empty")
+    @Test(groups = {"regression","projects"}, description = "PRO-TC006 | DT - Both fields empty")
     public void testCreateProjectAllEmpty() {
         projectsPage.clickAddProject();
         projectsPage.clickSave();
         Assert.assertTrue(projectsPage.isValidationErrorDisplayed(), "All empty fields must show validation error.");
     }
 
-    @Test(groups = {"regression","projects"}, description = "ST - Edit: Update project title")
+    @Test(groups = {"regression","projects"}, description = "PRO-TC008 | ST - Edit: Update project title")
     public void testEditProject() {
         String original = "Edit Test Project " + System.currentTimeMillis();
         projectsPage.addProject(original, VALID_DESC);
@@ -95,7 +95,7 @@ public class ProjectsTest extends BaseTest {
         Assert.assertTrue(saved, "Edited project title should reflect in the list.");
     }
 
-    @Test(groups = {"regression","projects"}, description = "ST - Delete: Project removed from list")
+    @Test(groups = {"regression","projects"}, description = "PRO-TC009 | ST - Delete: Project removed from list")
     public void testDeleteProject() {
         projectsPage.addProject("To Delete " + System.currentTimeMillis(), VALID_DESC);
         int before = projectsPage.getProjectCount();
@@ -103,7 +103,7 @@ public class ProjectsTest extends BaseTest {
         Assert.assertTrue(projectsPage.getProjectCount() <= before, "Project count should decrease after delete.");
     }
 
-    @Test(groups = {"regression","security"}, description = "EG - XSS in project title blocked")
+    @Test(groups = {"regression","security"}, description = "PRO-TC012 | EG - XSS in project title blocked")
     public void testXssInProjectTitle() {
         projectsPage.addProject(XSS_TITLE, VALID_DESC);
         try {
@@ -114,7 +114,7 @@ public class ProjectsTest extends BaseTest {
         }
     }
 
-    @Test(groups = {"regression","projects"}, description = "EG - HTML in description")
+    @Test(groups = {"regression","projects"}, description = "PRO-TC012 | EG - HTML in description")
     public void testHtmlInDescription() {
         projectsPage.addProject(VALID_TITLE + "_html", HTML_DESC);
         boolean result = projectsPage.isSuccessMessageDisplayed() || projectsPage.isValidationErrorDisplayed();

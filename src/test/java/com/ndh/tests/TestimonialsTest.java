@@ -32,14 +32,14 @@ public class TestimonialsTest extends BaseTest {
             "Testimonials page should load. URL: " + driver.getCurrentUrl());
     }
 
-    @Test(groups = {"regression","testimonials"}, description = "ECP - Valid: Add testimonial with all fields")
+    @Test(groups = {"regression","testimonials"}, description = "TES-TC001 | ECP - Valid: Add testimonial with all fields")
     public void testAddTestimonialValid() {
         testimonialsPage.addTestimonial(VALID_NAME, VALID_FEEDBACK, VALID_DESIGNATION);
         boolean added = testimonialsPage.isSuccessMessageDisplayed() || testimonialsPage.isTestimonialInList(VALID_NAME);
         Assert.assertTrue(added, "Testimonial should be added with valid data.");
     }
 
-    @Test(groups = {"regression","testimonials"}, description = "ECP - Invalid: Empty name shows validation")
+    @Test(groups = {"regression","testimonials"}, description = "TES-TC002 | ECP - Invalid: Empty name shows validation")
     public void testAddTestimonialEmptyName() {
         testimonialsPage.clickAdd();
         testimonialsPage.enterFeedback(VALID_FEEDBACK);
@@ -47,7 +47,7 @@ public class TestimonialsTest extends BaseTest {
         Assert.assertTrue(testimonialsPage.isValidationErrorDisplayed(), "Validation error expected for empty name.");
     }
 
-    @Test(groups = {"regression","testimonials"}, description = "ECP - Invalid: Empty feedback shows validation")
+    @Test(groups = {"regression","testimonials"}, description = "TES-TC003 | ECP - Invalid: Empty feedback shows validation")
     public void testAddTestimonialEmptyFeedback() {
         testimonialsPage.clickAdd();
         testimonialsPage.enterName(VALID_NAME);
@@ -55,7 +55,7 @@ public class TestimonialsTest extends BaseTest {
         Assert.assertTrue(testimonialsPage.isValidationErrorDisplayed(), "Validation error expected for empty feedback.");
     }
 
-    @Test(groups = {"regression","testimonials"}, description = "BVA - Feedback below min (4 chars) rejected")
+    @Test(groups = {"regression","testimonials"}, description = "TES-TC004 | BVA - Feedback below min (4 chars) rejected")
     public void testAddTestimonialShortFeedback() {
         testimonialsPage.clickAdd();
         testimonialsPage.enterName(VALID_NAME);
@@ -65,14 +65,14 @@ public class TestimonialsTest extends BaseTest {
         Assert.assertTrue(result, "Short feedback should either show validation error or be accepted.");
     }
 
-    @Test(groups = {"regression","testimonials"}, description = "DT - All fields empty shows validation")
+    @Test(groups = {"regression","testimonials"}, description = "TES-TC006 | DT - All fields empty shows validation")
     public void testAddTestimonialAllEmpty() {
         testimonialsPage.clickAdd();
         testimonialsPage.clickSave();
         Assert.assertTrue(testimonialsPage.isValidationErrorDisplayed(), "All empty fields must show validation errors.");
     }
 
-    @Test(groups = {"regression","testimonials"}, description = "ST - Delete: Testimonial removed")
+    @Test(groups = {"regression","testimonials"}, description = "TES-TC008 | ST - Delete: Testimonial removed")
     public void testDeleteTestimonial() {
         testimonialsPage.addTestimonial("Delete Me " + System.currentTimeMillis(), VALID_FEEDBACK, VALID_DESIGNATION);
         int before = testimonialsPage.getTestimonialCount();
@@ -80,7 +80,7 @@ public class TestimonialsTest extends BaseTest {
         Assert.assertTrue(testimonialsPage.getTestimonialCount() <= before, "Count should decrease after deletion.");
     }
 
-    @Test(groups = {"regression","security"}, description = "EG - XSS in feedback blocked")
+    @Test(groups = {"regression","security"}, description = "TES-TC009 | EG - XSS in feedback blocked")
     public void testXssInFeedback() {
         testimonialsPage.addTestimonial(VALID_NAME + "_xss", XSS_FEEDBACK, VALID_DESIGNATION);
         try {

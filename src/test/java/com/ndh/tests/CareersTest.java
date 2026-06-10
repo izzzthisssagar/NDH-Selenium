@@ -32,14 +32,14 @@ public class CareersTest extends BaseTest {
             "Careers page should load. URL: " + driver.getCurrentUrl());
     }
 
-    @Test(groups = {"regression","careers"}, description = "ECP - Valid: Post job with all valid fields")
+    @Test(groups = {"regression","careers"}, description = "CAR-TC001 | ECP - Valid: Post job with all valid fields")
     public void testPostJobValid() {
         careersPage.postJob(VALID_TITLE, VALID_DESC, VALID_REQ);
         boolean posted = careersPage.isSuccessMessageDisplayed() || careersPage.isJobInList(VALID_TITLE);
         Assert.assertTrue(posted, "Job should be posted with valid data.");
     }
 
-    @Test(groups = {"regression","careers"}, description = "ECP - Invalid: Empty job title shows validation error")
+    @Test(groups = {"regression","careers"}, description = "CAR-TC002 | ECP - Invalid: Empty job title shows validation error")
     public void testPostJobEmptyTitle() {
         careersPage.clickAddJob();
         careersPage.enterDescription(VALID_DESC);
@@ -47,7 +47,7 @@ public class CareersTest extends BaseTest {
         Assert.assertTrue(careersPage.isValidationErrorDisplayed(), "Validation error expected for empty title.");
     }
 
-    @Test(groups = {"regression","careers"}, description = "ECP - Invalid: Empty description")
+    @Test(groups = {"regression","careers"}, description = "CAR-TC003 | ECP - Invalid: Empty description")
     public void testPostJobEmptyDescription() {
         careersPage.clickAddJob();
         careersPage.enterTitle(VALID_TITLE);
@@ -56,7 +56,7 @@ public class CareersTest extends BaseTest {
         Assert.assertTrue(result, "Empty description should either save (if optional) or show validation error.");
     }
 
-    @Test(groups = {"regression","careers"}, description = "BVA - Title 2 chars (below min) rejected")
+    @Test(groups = {"regression","careers"}, description = "CAR-TC004 | BVA - Title 2 chars (below min) rejected")
     public void testPostJobTitleBelowMin() {
         careersPage.clickAddJob();
         careersPage.enterTitle(SHORT_TITLE);
@@ -65,14 +65,14 @@ public class CareersTest extends BaseTest {
         Assert.assertTrue(careersPage.isValidationErrorDisplayed(), "2-char title should fail validation.");
     }
 
-    @Test(groups = {"regression","careers"}, description = "DT - All fields empty shows validation")
+    @Test(groups = {"regression","careers"}, description = "CAR-TC007 | DT - All fields empty shows validation")
     public void testPostJobAllEmpty() {
         careersPage.clickAddJob();
         careersPage.clickSave();
         Assert.assertTrue(careersPage.isValidationErrorDisplayed(), "All empty fields should show validation errors.");
     }
 
-    @Test(groups = {"regression","careers"}, description = "ST - Delete: Job removed from list")
+    @Test(groups = {"regression","careers"}, description = "CAR-TC009 | ST - Delete: Job removed from list")
     public void testDeleteJob() {
         careersPage.postJob("Delete Job " + System.currentTimeMillis(), VALID_DESC, VALID_REQ);
         int before = careersPage.getJobCount();
@@ -80,7 +80,7 @@ public class CareersTest extends BaseTest {
         Assert.assertTrue(careersPage.getJobCount() <= before, "Job count should decrease after deletion.");
     }
 
-    @Test(groups = {"regression","security"}, description = "EG - XSS in job description blocked")
+    @Test(groups = {"regression","security"}, description = "CAR-TC011 | EG - XSS in job description blocked")
     public void testXssInJobDescription() {
         careersPage.postJob(VALID_TITLE + "_xss", XSS_DESC, VALID_REQ);
         try {
@@ -91,7 +91,7 @@ public class CareersTest extends BaseTest {
         }
     }
 
-    @Test(groups = {"regression","careers"}, description = "EG - Duplicate job title both saved")
+    @Test(groups = {"regression","careers"}, description = "CAR-TC013 | EG - Duplicate job title both saved")
     public void testDuplicateJobTitle() {
         String dupTitle = "Duplicate Job " + System.currentTimeMillis();
         careersPage.postJob(dupTitle, VALID_DESC, VALID_REQ);

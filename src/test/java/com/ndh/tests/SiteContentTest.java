@@ -34,14 +34,14 @@ public class SiteContentTest extends BaseTest {
             "Site Content page should load. URL: " + driver.getCurrentUrl());
     }
 
-    @Test(groups = {"regression","site-content"}, description = "ECP - Update footer and verify save")
+    @Test(groups = {"regression","site-content"}, description = "SIT-TC001 | ECP - Update footer and verify save")
     public void testUpdateFooter() {
         siteContentPage.updateFooter(UNIQUE_FOOTER);
         Assert.assertTrue(siteContentPage.isSuccessMessageDisplayed(),
             "Success message should appear after saving footer content.");
     }
 
-    @Test(groups = {"regression","site-content"}, description = "ST - Footer change reflects on live site")
+    @Test(groups = {"regression","site-content"}, description = "SIT-TC010 | ST - Footer change reflects on live site")
     public void testFooterReflectsOnLiveSite() {
         siteContentPage.updateFooter(UNIQUE_FOOTER);
         boolean onLiveSite = siteContentPage.isTextOnLiveSite(UNIQUE_FOOTER, "/");
@@ -49,7 +49,7 @@ public class SiteContentTest extends BaseTest {
             "Updated footer text should appear on live site homepage.");
     }
 
-    @Test(groups = {"regression","site-content"}, description = "ECP - Update contact info saves successfully")
+    @Test(groups = {"regression","site-content"}, description = "SIT-TC003 | ECP - Update contact info saves successfully")
     public void testUpdateContactInfo() {
         siteContentPage.navigateToContactInfo();
         siteContentPage.enterContactPhone(VALID_PHONE);
@@ -60,7 +60,7 @@ public class SiteContentTest extends BaseTest {
             "Contact info save should show a success message.");
     }
 
-    @Test(groups = {"regression","site-content"}, description = "ECP - Invalid email in contact info rejected")
+    @Test(groups = {"regression","site-content"}, description = "SIT-TC003 | ECP - Invalid email in contact info rejected")
     public void testInvalidEmailInContactInfo() {
         siteContentPage.navigateToContactInfo();
         siteContentPage.enterContactEmail(INVALID_EMAIL);
@@ -69,7 +69,7 @@ public class SiteContentTest extends BaseTest {
         Assert.assertTrue(result, "Invalid email should trigger validation error or fail to save.");
     }
 
-    @Test(groups = {"regression","site-content"}, description = "ECP - What We Do section is editable")
+    @Test(groups = {"regression","site-content"}, description = "SIT-TC005 | ECP - What We Do section is editable")
     public void testWhatWeDoEditable() {
         siteContentPage.navigateToWhatWeDo();
         siteContentPage.clearAndTypeWhatWeDo(VALID_WHAT_WE_DO);
@@ -78,7 +78,7 @@ public class SiteContentTest extends BaseTest {
             "What We Do content should save with success message.");
     }
 
-    @Test(groups = {"regression","security"}, description = "EG - XSS in footer content blocked")
+    @Test(groups = {"regression","security"}, description = "SIT-TC011 | EG - XSS in footer content blocked")
     public void testXssInFooter() {
         siteContentPage.updateFooter(XSS_CONTENT);
         // Navigate to live site and check XSS not executed
@@ -91,7 +91,7 @@ public class SiteContentTest extends BaseTest {
         }
     }
 
-    @Test(groups = {"regression","site-content"}, description = "EG - Empty footer saves without crash")
+    @Test(groups = {"regression","site-content"}, description = "SIT-TC002 | EG - Empty footer saves without crash")
     public void testEmptyFooterSaves() {
         siteContentPage.navigateToFooter();
         siteContentPage.clearAndTypeFooter("");

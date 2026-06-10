@@ -31,14 +31,14 @@ public class ServicesTest extends BaseTest {
             "Services page should load. URL: " + driver.getCurrentUrl());
     }
 
-    @Test(groups = {"regression","services"}, description = "ECP - Valid: Add service with name and description")
+    @Test(groups = {"regression","services"}, description = "SER-TC001 | ECP - Valid: Add service with name and description")
     public void testAddServiceValid() {
         servicesPage.addService(VALID_NAME, VALID_DESC);
         boolean added = servicesPage.isSuccessMessageDisplayed() || servicesPage.isServiceInList(VALID_NAME);
         Assert.assertTrue(added, "Service should be added with valid data.");
     }
 
-    @Test(groups = {"regression","services"}, description = "ECP - Invalid: Empty name shows validation error")
+    @Test(groups = {"regression","services"}, description = "SER-TC002 | ECP - Invalid: Empty name shows validation error")
     public void testAddServiceEmptyName() {
         servicesPage.clickAddService();
         servicesPage.enterDescription(VALID_DESC);
@@ -46,14 +46,14 @@ public class ServicesTest extends BaseTest {
         Assert.assertTrue(servicesPage.isValidationErrorDisplayed(), "Validation error expected for empty service name.");
     }
 
-    @Test(groups = {"regression","services"}, description = "ECP - Invalid: Both fields empty")
+    @Test(groups = {"regression","services"}, description = "SER-TC002 | ECP - Invalid: Both fields empty")
     public void testAddServiceAllEmpty() {
         servicesPage.clickAddService();
         servicesPage.clickSave();
         Assert.assertTrue(servicesPage.isValidationErrorDisplayed(), "All empty fields should trigger validation errors.");
     }
 
-    @Test(groups = {"regression","services"}, description = "BVA - Name 300+ chars handled")
+    @Test(groups = {"regression","services"}, description = "SER-TC004 | BVA - Name 300+ chars handled")
     public void testAddServiceLongName() {
         servicesPage.clickAddService();
         servicesPage.enterName(LONG_NAME);
@@ -63,7 +63,7 @@ public class ServicesTest extends BaseTest {
         Assert.assertTrue(handled, "300-char service name should be rejected or truncated.");
     }
 
-    @Test(groups = {"regression","services"}, description = "ST - Delete: Service removed from list")
+    @Test(groups = {"regression","services"}, description = "SER-TC008 | ST - Delete: Service removed from list")
     public void testDeleteService() {
         servicesPage.addService("Delete Service " + System.currentTimeMillis(), VALID_DESC);
         int before = servicesPage.getServiceCount();
@@ -71,7 +71,7 @@ public class ServicesTest extends BaseTest {
         Assert.assertTrue(servicesPage.getServiceCount() <= before, "Service count should decrease after deletion.");
     }
 
-    @Test(groups = {"regression","security"}, description = "EG - XSS in service name blocked")
+    @Test(groups = {"regression","security"}, description = "SER-TC010 | EG - XSS in service name blocked")
     public void testXssInServiceName() {
         servicesPage.addService(XSS_NAME, VALID_DESC);
         try {

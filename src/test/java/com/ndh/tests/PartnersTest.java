@@ -31,28 +31,28 @@ public class PartnersTest extends BaseTest {
             "Partners page should load. URL: " + driver.getCurrentUrl());
     }
 
-    @Test(groups = {"regression","partners"}, description = "ECP - Valid: Add partner with name")
+    @Test(groups = {"regression","partners"}, description = "PAR-TC001 | ECP - Valid: Add partner with name")
     public void testAddPartnerValid() {
         partnersPage.addPartner(VALID_NAME);
         boolean added = partnersPage.isSuccessMessageDisplayed() || partnersPage.isPartnerInList(VALID_NAME);
         Assert.assertTrue(added, "Partner should be added with valid name.");
     }
 
-    @Test(groups = {"regression","partners"}, description = "ECP - Invalid: Empty name shows validation error")
+    @Test(groups = {"regression","partners"}, description = "PAR-TC002 | ECP - Invalid: Empty name shows validation error")
     public void testAddPartnerEmptyName() {
         partnersPage.clickAddPartner();
         partnersPage.clickSave();
         Assert.assertTrue(partnersPage.isValidationErrorDisplayed(), "Validation error expected for empty name.");
     }
 
-    @Test(groups = {"regression","partners"}, description = "ECP - Special chars: name with & and < >")
+    @Test(groups = {"regression","partners"}, description = "PAR-TC009 | ECP - Special chars: name with & and < >")
     public void testAddPartnerSpecialCharName() {
         partnersPage.addPartner(SPECIAL_NAME);
         boolean result = partnersPage.isSuccessMessageDisplayed() || partnersPage.isValidationErrorDisplayed();
         Assert.assertTrue(result, "Special character name should either save or show clear error.");
     }
 
-    @Test(groups = {"regression","partners"}, description = "BVA - Name 300+ chars should be handled")
+    @Test(groups = {"regression","partners"}, description = "PAR-TC004 | BVA - Name 300+ chars should be handled")
     public void testAddPartnerLongName() {
         partnersPage.clickAddPartner();
         partnersPage.enterName(LONG_NAME);
@@ -61,7 +61,7 @@ public class PartnersTest extends BaseTest {
         Assert.assertTrue(handled, "300-char name should be rejected or truncated.");
     }
 
-    @Test(groups = {"regression","partners"}, description = "ST - Delete: Partner removed from list")
+    @Test(groups = {"regression","partners"}, description = "PAR-TC007 | ST - Delete: Partner removed from list")
     public void testDeletePartner() {
         partnersPage.addPartner("Delete Partner " + System.currentTimeMillis());
         int before = partnersPage.getPartnerCount();
@@ -69,7 +69,7 @@ public class PartnersTest extends BaseTest {
         Assert.assertTrue(partnersPage.getPartnerCount() <= before, "Partner count should decrease after delete.");
     }
 
-    @Test(groups = {"regression","security"}, description = "EG - XSS: Script in partner name blocked")
+    @Test(groups = {"regression","security"}, description = "PAR-TC009 | EG - XSS: Script in partner name blocked")
     public void testXssInPartnerName() {
         partnersPage.addPartner(XSS_NAME);
         try {

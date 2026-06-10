@@ -31,14 +31,14 @@ public class FAQsTest extends BaseTest {
             "FAQs page should load. URL: " + driver.getCurrentUrl());
     }
 
-    @Test(groups = {"regression","faqs"}, description = "ECP - Valid: Add FAQ with question and answer")
+    @Test(groups = {"regression","faqs"}, description = "FAQ-TC001 | ECP - Valid: Add FAQ with question and answer")
     public void testAddFaqValid() {
         faqsPage.addFaq(VALID_Q, VALID_A);
         boolean added = faqsPage.isSuccessMessageDisplayed() || faqsPage.isFaqInList(VALID_Q);
         Assert.assertTrue(added, "FAQ should be added with valid data.");
     }
 
-    @Test(groups = {"regression","faqs"}, description = "ECP - Invalid: Empty question shows validation error")
+    @Test(groups = {"regression","faqs"}, description = "FAQ-TC002 | ECP - Invalid: Empty question shows validation error")
     public void testAddFaqEmptyQuestion() {
         faqsPage.clickAddFaq();
         faqsPage.enterAnswer(VALID_A);
@@ -46,7 +46,7 @@ public class FAQsTest extends BaseTest {
         Assert.assertTrue(faqsPage.isValidationErrorDisplayed(), "Validation error expected for empty question.");
     }
 
-    @Test(groups = {"regression","faqs"}, description = "ECP - Invalid: Empty answer shows validation error")
+    @Test(groups = {"regression","faqs"}, description = "FAQ-TC003 | ECP - Invalid: Empty answer shows validation error")
     public void testAddFaqEmptyAnswer() {
         faqsPage.clickAddFaq();
         faqsPage.enterQuestion(VALID_Q);
@@ -54,14 +54,14 @@ public class FAQsTest extends BaseTest {
         Assert.assertTrue(faqsPage.isValidationErrorDisplayed(), "Validation error expected for empty answer.");
     }
 
-    @Test(groups = {"regression","faqs"}, description = "DT - Both fields empty shows validation")
+    @Test(groups = {"regression","faqs"}, description = "FAQ-TC006 | DT - Both fields empty shows validation")
     public void testAddFaqAllEmpty() {
         faqsPage.clickAddFaq();
         faqsPage.clickSave();
         Assert.assertTrue(faqsPage.isValidationErrorDisplayed(), "All empty fields should trigger validation errors.");
     }
 
-    @Test(groups = {"regression","faqs"}, description = "BVA - Question 500+ chars handled")
+    @Test(groups = {"regression","faqs"}, description = "FAQ-TC004 | BVA - Question 500+ chars handled")
     public void testAddFaqLongQuestion() {
         faqsPage.clickAddFaq();
         faqsPage.enterQuestion(LONG_Q);
@@ -71,7 +71,7 @@ public class FAQsTest extends BaseTest {
         Assert.assertTrue(handled, "500-char question should be rejected or truncated.");
     }
 
-    @Test(groups = {"regression","faqs"}, description = "ST - Edit: Update FAQ answer")
+    @Test(groups = {"regression","faqs"}, description = "FAQ-TC008 | ST - Edit: Update FAQ answer")
     public void testEditFaq() {
         String q = "Edit FAQ " + System.currentTimeMillis();
         faqsPage.addFaq(q, VALID_A);
@@ -82,7 +82,7 @@ public class FAQsTest extends BaseTest {
         Assert.assertTrue(saved, "Edited FAQ should be saved.");
     }
 
-    @Test(groups = {"regression","faqs"}, description = "ST - Delete: FAQ removed from list")
+    @Test(groups = {"regression","faqs"}, description = "FAQ-TC009 | ST - Delete: FAQ removed from list")
     public void testDeleteFaq() {
         faqsPage.addFaq("FAQ To Delete " + System.currentTimeMillis(), VALID_A);
         int before = faqsPage.getFaqCount();
@@ -90,7 +90,7 @@ public class FAQsTest extends BaseTest {
         Assert.assertTrue(faqsPage.getFaqCount() <= before, "FAQ count should decrease after deletion.");
     }
 
-    @Test(groups = {"regression","security"}, description = "EG - XSS in FAQ question blocked")
+    @Test(groups = {"regression","security"}, description = "FAQ-TC011 | EG - XSS in FAQ question blocked")
     public void testXssInFaqQuestion() {
         faqsPage.addFaq(XSS_Q, VALID_A);
         try {

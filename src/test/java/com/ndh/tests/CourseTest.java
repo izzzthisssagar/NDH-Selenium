@@ -38,14 +38,14 @@ public class CourseTest extends BaseTest {
             "Course page should load. URL: " + driver.getCurrentUrl());
     }
 
-    @Test(groups = {"regression","course"}, description = "ECP - Valid: Create course with all fields")
+    @Test(groups = {"regression","course"}, description = "COU-TC001 | ECP - Valid: Create course with all fields")
     public void testCreateCourseValid() {
         coursePage.addCourse(VALID_TITLE, VALID_DESC, VALID_FEES);
         boolean added = coursePage.isSuccessMessageDisplayed() || coursePage.isCourseInList(VALID_TITLE);
         Assert.assertTrue(added, "Course should be created with valid data.");
     }
 
-    @Test(groups = {"regression","course"}, description = "ECP - Invalid: Empty title shows validation error")
+    @Test(groups = {"regression","course"}, description = "COU-TC002 | ECP - Invalid: Empty title shows validation error")
     public void testCreateCourseEmptyTitle() {
         coursePage.clickAddCourse();
         coursePage.enterCourseDescription(VALID_DESC);
@@ -54,7 +54,7 @@ public class CourseTest extends BaseTest {
         Assert.assertTrue(coursePage.isValidationErrorDisplayed(), "Validation error expected for empty title.");
     }
 
-    @Test(groups = {"regression","course"}, description = "BVA - Title 2 chars (below min) rejected")
+    @Test(groups = {"regression","course"}, description = "COU-TC004 | BVA - Title 2 chars (below min) rejected")
     public void testCreateCourseTitleBelowMin() {
         coursePage.clickAddCourse();
         coursePage.enterCourseTitle(SHORT_TITLE);
@@ -63,7 +63,7 @@ public class CourseTest extends BaseTest {
         Assert.assertTrue(coursePage.isValidationErrorDisplayed(), "2-char title should fail validation.");
     }
 
-    @Test(groups = {"regression","course"}, description = "BVA - Title 300 chars (over max) handled")
+    @Test(groups = {"regression","course"}, description = "COU-TC003 | BVA - Title 300 chars (over max) handled")
     public void testCreateCourseTitleOverMax() {
         coursePage.clickAddCourse();
         coursePage.enterCourseTitle(LONG_TITLE);
@@ -73,14 +73,14 @@ public class CourseTest extends BaseTest {
         Assert.assertTrue(handled, "300-char title should be rejected or truncated.");
     }
 
-    @Test(groups = {"regression","course"}, description = "BVA - Fees = 0 (free course) accepted")
+    @Test(groups = {"regression","course"}, description = "COU-TC005 | BVA - Fees = 0 (free course) accepted")
     public void testCreateCourseFreeZeroFees() {
         coursePage.addCourse("Free Course " + System.currentTimeMillis(), VALID_DESC, ZERO_FEES);
         boolean result = coursePage.isSuccessMessageDisplayed() || coursePage.isValidationErrorDisplayed();
         Assert.assertTrue(result, "Fees=0 should either be accepted as free or show validation — not crash.");
     }
 
-    @Test(groups = {"regression","course"}, description = "BVA - Negative fees rejected")
+    @Test(groups = {"regression","course"}, description = "COU-TC006 | BVA - Negative fees rejected")
     public void testCreateCourseNegativeFees() {
         coursePage.clickAddCourse();
         coursePage.enterCourseTitle(VALID_TITLE + "_neg");
@@ -97,7 +97,7 @@ public class CourseTest extends BaseTest {
         Assert.assertTrue(coursePage.isValidationErrorDisplayed(), "All empty fields should show validation errors.");
     }
 
-    @Test(groups = {"regression","course"}, description = "ST - Edit course title updates in list")
+    @Test(groups = {"regression","course"}, description = "COU-TC011 | ST - Edit course title updates in list")
     public void testEditCourse() {
         String original = "Edit Course " + System.currentTimeMillis();
         coursePage.addCourse(original, VALID_DESC, VALID_FEES);
@@ -109,7 +109,7 @@ public class CourseTest extends BaseTest {
         Assert.assertTrue(saved, "Edited course title should appear in list.");
     }
 
-    @Test(groups = {"regression","course"}, description = "ST - Delete course removed from list")
+    @Test(groups = {"regression","course"}, description = "COU-TC012 | ST - Delete course removed from list")
     public void testDeleteCourse() {
         coursePage.addCourse("To Delete " + System.currentTimeMillis(), VALID_DESC, VALID_FEES);
         int before = coursePage.getCourseCount();
@@ -119,7 +119,7 @@ public class CourseTest extends BaseTest {
 
     // ── Batch ──
 
-    @Test(groups = {"regression","course"}, description = "ECP - Add batch to a course")
+    @Test(groups = {"regression","course"}, description = "COU-TC013 | ECP - Add batch to a course")
     public void testAddBatchToCourse() {
         coursePage.addCourse(VALID_TITLE + "_batch", VALID_DESC, VALID_FEES);
         coursePage.addBatch(BATCH_NAME, BATCH_SEATS);
@@ -127,7 +127,7 @@ public class CourseTest extends BaseTest {
         Assert.assertTrue(added, "Batch should be added to the course.");
     }
 
-    @Test(groups = {"regression","course"}, description = "BVA - Batch seats = 0 handled")
+    @Test(groups = {"regression","course"}, description = "COU-TC007 | BVA - Batch seats = 0 handled")
     public void testBatchZeroSeats() {
         coursePage.addBatch("Zero Seats Batch", "0");
         boolean result = coursePage.isValidationErrorDisplayed() || coursePage.isSuccessMessageDisplayed();
@@ -136,7 +136,7 @@ public class CourseTest extends BaseTest {
 
     // ── Enrollment ──
 
-    @Test(groups = {"regression","course"}, description = "ECP - Enroll button is visible and clickable")
+    @Test(groups = {"regression","course"}, description = "COU-TC014 | ECP - Enroll button is visible and clickable")
     public void testEnrollButtonVisible() {
         if (coursePage.getBatchCount() == 0) {
             coursePage.addBatch(BATCH_NAME, BATCH_SEATS);
@@ -145,7 +145,7 @@ public class CourseTest extends BaseTest {
         Assert.assertTrue(visible, "Enrollment button should be visible on batch. KNOWN BUG008: button unresponsive.");
     }
 
-    @Test(groups = {"regression","course"}, description = "ECP - Valid enrollment form submission")
+    @Test(groups = {"regression","course"}, description = "COU-TC015 | ECP - Valid enrollment form submission")
     public void testEnrollStudentValid() {
         if (!coursePage.isEnrollButtonVisible()) {
             System.out.println("KNOWN BUG008: Enroll button not functional — skipping enrollment form test.");
@@ -157,7 +157,7 @@ public class CourseTest extends BaseTest {
         Assert.assertTrue(enrolled, "Student should be enrolled successfully.");
     }
 
-    @Test(groups = {"regression","course"}, description = "ECP - Enroll without name shows validation")
+    @Test(groups = {"regression","course"}, description = "COU-TC016 | ECP - Enroll without name shows validation")
     public void testEnrollStudentNoName() {
         if (!coursePage.isEnrollButtonVisible()) {
             System.out.println("KNOWN BUG008: Enroll button not functional — skipping.");

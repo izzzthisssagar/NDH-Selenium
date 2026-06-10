@@ -37,7 +37,7 @@ public class ContactTest extends BaseTest {
             "Admin contact page should load. URL: " + driver.getCurrentUrl());
     }
 
-    @Test(groups = {"regression","contact"}, description = "ECP - Shows submissions list or empty state")
+    @Test(groups = {"regression","contact"}, description = "CON-TC010 | ECP - Shows submissions list or empty state")
     public void testContactListOrEmptyState() {
         boolean hasData  = contactPage.hasSubmissions();
         boolean emptyMsg = contactPage.isNoDataMessageShown();
@@ -47,14 +47,14 @@ public class ContactTest extends BaseTest {
 
     // ── Live site contact form tests ──
 
-    @Test(groups = {"regression","contact"}, description = "ECP - Valid: Submit contact form on live site")
+    @Test(groups = {"regression","contact"}, description = "CON-TC001 | ECP - Valid: Submit contact form on live site")
     public void testSubmitContactFormValid() {
         contactPage.submitContactForm(VALID_NAME, VALID_EMAIL, VALID_PHONE, VALID_MESSAGE);
         Assert.assertTrue(contactPage.isSuccessMessageDisplayed(),
             "Success message should appear after valid contact form submission.");
     }
 
-    @Test(groups = {"regression","contact"}, description = "ECP - Invalid: Empty name shows validation")
+    @Test(groups = {"regression","contact"}, description = "CON-TC002 | ECP - Invalid: Empty name shows validation")
     public void testContactFormEmptyName() {
         contactPage.openLiveSiteContactPage();
         contactPage.enterEmail(VALID_EMAIL);
@@ -65,7 +65,7 @@ public class ContactTest extends BaseTest {
             "Validation error expected when name is empty.");
     }
 
-    @Test(groups = {"regression","contact"}, description = "ECP - Invalid: Bad email format rejected")
+    @Test(groups = {"regression","contact"}, description = "CON-TC003 | ECP - Invalid: Bad email format rejected")
     public void testContactFormInvalidEmail() {
         contactPage.openLiveSiteContactPage();
         contactPage.enterName(VALID_NAME);
@@ -77,7 +77,7 @@ public class ContactTest extends BaseTest {
             "Invalid email format should be rejected with validation error.");
     }
 
-    @Test(groups = {"regression","contact"}, description = "DT - All fields empty shows validation")
+    @Test(groups = {"regression","contact"}, description = "CON-TC009 | DT - All fields empty shows validation")
     public void testContactFormAllEmpty() {
         contactPage.openLiveSiteContactPage();
         contactPage.clickSubmit();
@@ -85,7 +85,7 @@ public class ContactTest extends BaseTest {
             "All empty fields should show validation errors.");
     }
 
-    @Test(groups = {"regression","security"}, description = "EG - XSS in name field blocked")
+    @Test(groups = {"regression","security"}, description = "CON-TC011 | EG - XSS in name field blocked")
     public void testXssInContactName() {
         contactPage.submitContactForm(XSS_NAME, VALID_EMAIL, VALID_PHONE, VALID_MESSAGE);
         try {
@@ -96,7 +96,7 @@ public class ContactTest extends BaseTest {
         }
     }
 
-    @Test(groups = {"regression","security"}, description = "EG - SQL injection in email rejected")
+    @Test(groups = {"regression","security"}, description = "CON-TC012 | EG - SQL injection in email rejected")
     public void testSqlInjectionInEmail() {
         contactPage.openLiveSiteContactPage();
         contactPage.enterName(VALID_NAME);

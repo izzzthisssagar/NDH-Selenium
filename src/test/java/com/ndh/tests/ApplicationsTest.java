@@ -26,7 +26,7 @@ public class ApplicationsTest extends BaseTest {
             "Applications page should load. URL: " + driver.getCurrentUrl());
     }
 
-    @Test(groups = {"regression","applications"}, description = "ECP - Page shows applications list or empty state")
+    @Test(groups = {"regression","applications"}, description = "APP-TC008 | ECP - Page shows applications list or empty state")
     public void testApplicationsListOrEmptyState() {
         boolean hasData   = applicationsPage.hasApplications();
         boolean emptyMsg  = applicationsPage.isNoDataMessageShown();
@@ -34,7 +34,7 @@ public class ApplicationsTest extends BaseTest {
             "Applications page should show either a list of applications or an empty state message.");
     }
 
-    @Test(groups = {"regression","applications"}, description = "ECP - View application detail opens")
+    @Test(groups = {"regression","applications"}, description = "APP-TC008 | ECP - View application detail opens")
     public void testViewApplicationDetail() {
         if (!applicationsPage.hasApplications()) {
             System.out.println("No applications to view — skipping detail view test.");
@@ -45,7 +45,7 @@ public class ApplicationsTest extends BaseTest {
             "Application detail should be visible after clicking View.");
     }
 
-    @Test(groups = {"regression","applications"}, description = "ECP - Close detail returns to list")
+    @Test(groups = {"regression","applications"}, description = "APP-TC008 | ECP - Close detail returns to list")
     public void testCloseApplicationDetail() {
         if (!applicationsPage.hasApplications()) {
             System.out.println("No applications — skipping.");
@@ -57,7 +57,7 @@ public class ApplicationsTest extends BaseTest {
             "Should return to applications list after closing detail.");
     }
 
-    @Test(groups = {"regression","applications"}, description = "BVA - Application count is non-negative")
+    @Test(groups = {"regression","applications"}, description = "APP-TC009 | BVA - Application count is non-negative")
     public void testApplicationCountNonNegative() {
         int count = applicationsPage.getApplicationCount();
         Assert.assertTrue(count >= 0, "Application count should never be negative. Got: " + count);

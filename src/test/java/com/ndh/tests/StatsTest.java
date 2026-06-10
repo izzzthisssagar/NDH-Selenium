@@ -20,7 +20,7 @@ public class StatsTest extends BaseTest {
         statsPage = new StatsPage(driver);
     }
 
-    @Test(groups = {"smoke","stats"}, description = "ECP - Stats page loads without blank screen")
+    @Test(groups = {"smoke","stats"}, description = "STA-TC001 | ECP - Stats page loads without blank screen")
     public void testStatsPageLoads() {
         Assert.assertTrue(statsPage.isStatsPageLoaded(),
             "Stats page URL should contain 'stats'. Current: " + driver.getCurrentUrl());
@@ -28,7 +28,7 @@ public class StatsTest extends BaseTest {
             "Stats page should not be completely blank.");
     }
 
-    @Test(groups = {"regression","stats"}, description = "ECP - API error shown if stats API is broken")
+    @Test(groups = {"regression","stats"}, description = "STA-TC002 | ECP - API error shown if stats API is broken")
     public void testStatsApiErrorHandledGracefully() {
         if (statsPage.isApiErrorDisplayed()) {
             // This is the known BUG003 — API route not found
@@ -48,7 +48,7 @@ public class StatsTest extends BaseTest {
         Assert.assertFalse(title.isEmpty(), "Stats page should have a visible heading/title.");
     }
 
-    @Test(groups = {"regression","security"}, description = "EG - Stats page not accessible without login")
+    @Test(groups = {"regression","security"}, description = "STA-TC007 | EG - Stats page not accessible without login")
     public void testStatsNotAccessibleWithoutLogin() {
         // Log out first, then try to access stats directly
         driver.get("https://www.ndhtechnologies.com/admin/logout");
