@@ -1,0 +1,61 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="NDH Admin Panel - Full Automation Suite" verbose="1" parallel="none">
+
+    <!-- ── SMOKE SUITE — run this after every deployment (fast, critical only) ── -->
+    <test name="Smoke Tests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.ndh.tests.LoginTest"/>
+            <class name="com.ndh.tests.DashboardTest"/>
+            <class name="com.ndh.tests.BlogsTest"/>
+            <class name="com.ndh.tests.TeamTest"/>
+            <class name="com.ndh.tests.PartnersTest"/>
+            <class name="com.ndh.tests.ProjectsTest"/>
+            <class name="com.ndh.tests.ServicesTest"/>
+            <class name="com.ndh.tests.CareersTest"/>
+            <class name="com.ndh.tests.ApplicationsTest"/>
+            <class name="com.ndh.tests.FAQsTest"/>
+            <class name="com.ndh.tests.TestimonialsTest"/>
+            <class name="com.ndh.tests.ContactTest"/>
+            <class name="com.ndh.tests.StatsTest"/>
+            <class name="com.ndh.tests.SiteContentTest"/>
+            <class name="com.ndh.tests.CourseTest"/>
+        </classes>
+    </test>
+
+    <!-- ── FULL REGRESSION — run all tests ── -->
+    <test name="Full Regression">
+        <classes>
+            <class name="com.ndh.tests.LoginTest"/>
+            <class name="com.ndh.tests.DashboardTest"/>
+            <class name="com.ndh.tests.BlogsTest"/>
+            <class name="com.ndh.tests.TeamTest"/>
+            <class name="com.ndh.tests.PartnersTest"/>
+            <class name="com.ndh.tests.ProjectsTest"/>
+            <class name="com.ndh.tests.ServicesTest"/>
+            <class name="com.ndh.tests.CareersTest"/>
+            <class name="com.ndh.tests.ApplicationsTest"/>
+            <class name="com.ndh.tests.FAQsTest"/>
+            <class name="com.ndh.tests.TestimonialsTest"/>
+            <class name="com.ndh.tests.ContactTest"/>
+            <class name="com.ndh.tests.StatsTest"/>
+            <class name="com.ndh.tests.SiteContentTest"/>
+            <class name="com.ndh.tests.CourseTest"/>
+        </classes>
+    </test>
+
+</suite>
+
+<!--
+HOW TO RUN:
+  All tests:          mvn test
+  Smoke only:         mvn test -Dgroups=smoke
+  Security only:      mvn test -Dgroups=security
+  One class:          mvn -Dtest=LoginTest test
+  Two classes:        mvn -Dtest=LoginTest,BlogsTest test
+-->
